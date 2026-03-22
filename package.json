@@ -1,0 +1,19 @@
+{
+  "name": "@openclaw/safe-guard",
+  "version": "0.3.0",
+  "description": "OpenClaw plugin that auto-backs up critical workspace files before writes and warns when sessions skip memory updates.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "backup",
+    "safety",
+    "guard"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  }
+}

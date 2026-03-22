@@ -1,0 +1,25 @@
+{
+  "id": "safe-guard",
+  "name": "Safe Guard",
+  "version": "0.3.0",
+  "description": "Auto-backup critical workspace files before writes, track modifications per session, and warn when sessions end without memory updates.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "protectedFiles": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": [],
+        "description": "Additional file names or path suffixes to protect (merged with built-in defaults)."
+      }
+    }
+  },
+  "uiHints": {
+    "protectedFiles": {
+      "label": "Extra Protected Files",
+      "help": "File names or path suffixes to add to the default protection list. Built-in defaults: SOUL.md, AGENTS.md, openclaw.json, MEMORY.md, IDENTITY.md, USER.md, HEARTBEAT.md, writing-prompt.txt.",
+      "placeholder": "e.g. cron/jobs.json"
+    }
+  }
+}
