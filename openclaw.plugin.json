@@ -1,8 +1,8 @@
 {
   "id": "safe-guard",
   "name": "Safe Guard",
-  "version": "0.3.0",
-  "description": "Auto-backup critical workspace files before writes, track modifications per session, and warn when sessions end without memory updates.",
+  "version": "0.4.0",
+  "description": "Auto-backup critical workspace files before writes. Rotate old backups. Warn when protected files change without memory updates.",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -12,6 +12,13 @@
         "items": { "type": "string" },
         "default": [],
         "description": "Additional file names or path suffixes to protect (merged with built-in defaults)."
+      },
+      "maxBackups": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 5,
+        "description": "Maximum number of backup copies to keep per protected file. Oldest are deleted first."
       }
     }
   },
@@ -20,6 +27,10 @@
       "label": "Extra Protected Files",
       "help": "File names or path suffixes to add to the default protection list. Built-in defaults: SOUL.md, AGENTS.md, openclaw.json, MEMORY.md, IDENTITY.md, USER.md, HEARTBEAT.md, writing-prompt.txt.",
       "placeholder": "e.g. cron/jobs.json"
+    },
+    "maxBackups": {
+      "label": "Max Backups Per File",
+      "help": "How many .bak copies to keep per file. Oldest are auto-deleted when the limit is exceeded."
     }
   }
 }
